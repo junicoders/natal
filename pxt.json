@@ -1,0 +1,19 @@
+{
+    "name": "juni-nataltech",
+    "version": "0.1.0",
+    "description": "Blocos do kit de Natal da Junicoders: Pinheiro e Pai Natal",
+    "dependencies": {
+        "core": "*"
+    },
+    "files": [
+        "main.ts",
+        "README.md"
+    ],
+    "testFiles": [
+        "test.ts"
+    ],
+    "supportedTargets": [
+        "microbit"
+    ],
+    "preferredEditor": "blocksprj"
+}
