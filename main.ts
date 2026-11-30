@@ -28,7 +28,7 @@ enum CorEstrela {
  *
  * Ligações:
  *   LED 1..6 -> P13, P14, P15, P16, P8, P9
- *   Estrela  -> vermelho P0, verde P1, azul P2
+ *   Estrela  -> vermelho P2, verde P1, azul P0
  */
 //% color="#2e7d32" weight=100 icon="" block="Pinheiro"
 //% groups='["LEDs", "Estrela"]'
@@ -140,9 +140,9 @@ namespace pinheiro {
     //% azul.min=0 azul.max=255 azul.defl=0
     //% group="Estrela" weight=40 inlineInputMode=inline
     export function estrelaRgb(vermelho: number, verde: number, azul: number): void {
-        escreverCor(AnalogPin.P0, vermelho);
+        escreverCor(AnalogPin.P2, vermelho);
         escreverCor(AnalogPin.P1, verde);
-        escreverCor(AnalogPin.P2, azul);
+        escreverCor(AnalogPin.P0, azul);
     }
 
     /**
