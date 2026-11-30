@@ -1,6 +1,7 @@
 /**
  * Blocos do kit de Natal da Junicoders.
- * Cada parte do kit tem o seu separador: Pinheiro (e, mais tarde, Pai Natal).
+ * Cada parte do kit tem o seu separador: Pinheiro e Pai Natal.
+ * Os dois usam os mesmos pinos, por isso cada um vai num micro:bit diferente.
  */
 
 enum CorEstrela {
@@ -151,5 +152,136 @@ namespace pinheiro {
     //% group="Estrela" weight=30
     export function apagarEstrela(): void {
         estrelaRgb(0, 0, 0);
+    }
+}
+
+enum PartePaiNatal {
+    //% block="botas"
+    Botas = 0,
+    //% block="mãos"
+    Maos = 1,
+    //% block="cinto"
+    Cinto = 2,
+    //% block="gorro"
+    Gorro = 3,
+    //% block="saco"
+    Saco = 4
+}
+
+/**
+ * Pai Natal: 9 LEDs (todos digitais) espalhados pelo boneco.
+ *
+ * Ligações:
+ *   LED 1..9 -> P13, P14, P15, P16, P8, P9, P2, P1, P0
+ *   botas = LEDs 1 e 9, mãos = 2 e 5, cinto = 3, gorro = 4, saco = 6, 7 e 8
+ */
+//% color="#c62828" weight=90 icon="" block="Pai Natal"
+//% groups='["Partes", "LEDs"]'
+namespace paiNatal {
+    const PINOS_LEDS = [
+        DigitalPin.P13,
+        DigitalPin.P14,
+        DigitalPin.P15,
+        DigitalPin.P16,
+        DigitalPin.P8,
+        DigitalPin.P9,
+        DigitalPin.P2,
+        DigitalPin.P1,
+        DigitalPin.P0
+    ];
+    const estados = [false, false, false, false, false, false, false, false, false];
+
+    // LEDs (de 1 a 9) de cada parte, pela ordem do enum PartePaiNatal.
+    const LEDS_DAS_PARTES = [
+        [1, 9],    // botas
+        [2, 5],    // mãos
+        [3],       // cinto
+        [4],       // gorro
+        [6, 7, 8]  // saco
+    ];
+
+    function definirLed(led: number, ligado: boolean): void {
+        const i = Math.round(led) - 1;
+        if (i < 0 || i >= PINOS_LEDS.length) return;
+        estados[i] = ligado;
+        pins.digitalWritePin(PINOS_LEDS[i], ligado ? 1 : 0);
+    }
+
+    function definirParte(parte: PartePaiNatal, ligado: boolean): void {
+        const leds = LEDS_DAS_PARTES[parte];
+        if (!leds) return;
+        for (const led of leds) definirLed(led, ligado);
+    }
+
+    /**
+     * Acende uma parte do Pai Natal.
+     * @param parte a parte a acender
+     */
+    //% blockId=nataltech_painatal_ligar_parte block="ligar $parte"
+    //% group="Partes" weight=100
+    export function ligar(parte: PartePaiNatal): void {
+        definirParte(parte, true);
+    }
+
+    /**
+     * Apaga uma parte do Pai Natal.
+     * @param parte a parte a apagar
+     */
+    //% blockId=nataltech_painatal_desligar_parte block="desligar $parte"
+    //% group="Partes" weight=90
+    export function desligar(parte: PartePaiNatal): void {
+        definirParte(parte, false);
+    }
+
+    /**
+     * Se a parte está acesa apaga-a, se está apagada acende-a.
+     * @param parte a parte a trocar
+     */
+    //% blockId=nataltech_painatal_trocar_parte block="trocar $parte"
+    //% group="Partes" weight=80
+    export function trocar(parte: PartePaiNatal): void {
+        const leds = LEDS_DAS_PARTES[parte];
+        if (!leds) return;
+        definirParte(parte, !estados[leds[0] - 1]);
+    }
+
+    /**
+     * Acende todos os LEDs do Pai Natal.
+     */
+    //% blockId=nataltech_painatal_ligar_tudo block="ligar o Pai Natal todo"
+    //% group="Partes" weight=70
+    export function ligarTudo(): void {
+        for (let led = 1; led <= PINOS_LEDS.length; led++) definirLed(led, true);
+    }
+
+    /**
+     * Apaga todos os LEDs do Pai Natal.
+     */
+    //% blockId=nataltech_painatal_desligar_tudo block="desligar o Pai Natal todo"
+    //% group="Partes" weight=60
+    export function desligarTudo(): void {
+        for (let led = 1; led <= PINOS_LEDS.length; led++) definirLed(led, false);
+    }
+
+    /**
+     * Acende um LED do Pai Natal pelo número.
+     * @param led número do LED, de 1 a 9
+     */
+    //% blockId=nataltech_painatal_ligar_led block="ligar LED $led do Pai Natal"
+    //% led.min=1 led.max=9 led.defl=1
+    //% group="LEDs" weight=50
+    export function ligarLed(led: number): void {
+        definirLed(led, true);
+    }
+
+    /**
+     * Apaga um LED do Pai Natal pelo número.
+     * @param led número do LED, de 1 a 9
+     */
+    //% blockId=nataltech_painatal_desligar_led block="desligar LED $led do Pai Natal"
+    //% led.min=1 led.max=9 led.defl=1
+    //% group="LEDs" weight=40
+    export function desligarLed(led: number): void {
+        definirLed(led, false);
     }
 }

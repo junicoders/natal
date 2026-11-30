@@ -20,7 +20,26 @@ Blocos: `ligar LED`, `desligar LED`, `trocar LED`, `ligar todos os LEDs`,
 
 ## Pai Natal
 
-Em breve.
+Todos os LEDs são digitais (ligado/desligado).
+
+| LED | Pino | Parte |
+|-----|------|-------|
+| 1   | P13  | botas |
+| 2   | P14  | mãos  |
+| 3   | P15  | cinto |
+| 4   | P16  | gorro |
+| 5   | P8   | mãos  |
+| 6   | P9   | saco  |
+| 7   | P2   | saco  |
+| 8   | P1   | saco  |
+| 9   | P0   | botas |
+
+Blocos: `ligar [parte]`, `desligar [parte]`, `trocar [parte]`,
+`ligar o Pai Natal todo`, `desligar o Pai Natal todo`,
+`ligar LED … do Pai Natal`, `desligar LED … do Pai Natal`.
+
+> O Pinheiro e o Pai Natal usam os mesmos pinos: cada um vai no seu micro:bit,
+> e um programa deve usar só um dos dois separadores.
 
 ## Usar como extensão
 
