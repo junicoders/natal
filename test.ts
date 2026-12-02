@@ -11,6 +11,9 @@ pinheiro.trocarLed(3)
 pinheiro.estrelaCor(CorEstrela.Amarelo)
 pinheiro.estrelaRgb(255, 100, 0)
 pinheiro.apagarEstrela()
+pinheiro.controlarBrilho(2, 300)
+pinheiro.controlarBrilho(2, 0)
+pinheiro.sequenciaVerificacao()
 
 // Ensaios do separador Pai Natal.
 paiNatal.ligar(PartePaiNatal.Botas)
@@ -23,3 +26,6 @@ for (let led = 1; led <= 9; led++) {
     basic.pause(200)
     paiNatal.desligarLed(led)
 }
+paiNatal.controlarBrilho(4, 700)
+paiNatal.controlarBrilho(4, 0)
+paiNatal.sequenciaVerificacao()

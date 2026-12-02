@@ -23,6 +23,14 @@ enum CorEstrela {
     Branco = 0xFFFFFF
 }
 
+// Gravação analógica num LED (0..1023). Nos extremos usa escrita digital, que
+// liberta o canal PWM: o micro:bit V1 só tem 3 para todos os pinos.
+function escreverBrilho(pino: DigitalPin, brilho: number): void {
+    if (brilho <= 0) pins.digitalWritePin(pino, 0);
+    else if (brilho >= 1023) pins.digitalWritePin(pino, 1);
+    else pins.analogWritePin(pino as number as AnalogPin, brilho);
+}
+
 /**
  * Pinheiro: 6 LEDs na árvore e uma estrela RGB no topo.
  *
@@ -92,6 +100,26 @@ namespace pinheiro {
     }
 
     /**
+     * Controla o brilho de um LED do pinheiro com gravação analógica.
+     * 0 apaga o LED e 1023 acende-o no máximo.
+     * No micro:bit V1 só 3 pinos de cada vez podem ter um brilho a meio
+     * (e a estrela também os usa).
+     * @param led número do LED, de 1 a 6
+     * @param brilho de 0 (apagado) a 1023 (brilho máximo)
+     */
+    //% blockId=nataltech_pinheiro_brilho_led block="controlar brilho do LED $led para $brilho"
+    //% led.min=1 led.max=6 led.defl=1
+    //% brilho.min=0 brilho.max=1023 brilho.defl=512
+    //% group="LEDs" weight=75
+    export function controlarBrilho(led: number, brilho: number): void {
+        const i = Math.round(led) - 1;
+        if (i < 0 || i >= PINOS_LEDS.length) return;
+        brilho = Math.max(0, Math.min(1023, Math.round(brilho)));
+        estados[i] = brilho > 0;
+        escreverBrilho(PINOS_LEDS[i], brilho);
+    }
+
+    /**
      * Acende todos os LEDs do pinheiro.
      */
     //% blockId=nataltech_pinheiro_ligar_todos block="ligar todos os LEDs"
@@ -107,6 +135,21 @@ namespace pinheiro {
     //% group="LEDs" weight=60
     export function desligarTodos(): void {
         for (let led = 1; led <= PINOS_LEDS.length; led++) definirLed(led, false);
+    }
+
+    /**
+     * Acende cada LED do pinheiro, um de cada vez, durante meio segundo.
+     * Serve para ver se todos os LEDs estão bem ligados.
+     */
+    //% blockId=nataltech_pinheiro_sequencia_verificacao block="sequência de verificação"
+    //% group="Verificação" weight=20
+    export function sequenciaVerificacao(): void {
+        desligarTodos();
+        for (let led = 1; led <= PINOS_LEDS.length; led++) {
+            definirLed(led, true);
+            basic.pause(500);
+            definirLed(led, false);
+        }
     }
 
     // Escreve uma cor (0..255) num pino da estrela. Nos extremos usa escrita
@@ -283,5 +326,39 @@ namespace paiNatal {
     //% group="LEDs" weight=40
     export function desligarLed(led: number): void {
         definirLed(led, false);
+    }
+
+    /**
+     * Controla o brilho de um LED do Pai Natal com gravação analógica.
+     * 0 apaga o LED e 1023 acende-o no máximo.
+     * No micro:bit V1 só 3 LEDs de cada vez podem ter um brilho a meio.
+     * @param led número do LED, de 1 a 9
+     * @param brilho de 0 (apagado) a 1023 (brilho máximo)
+     */
+    //% blockId=nataltech_painatal_brilho_led block="controlar brilho do LED $led do Pai Natal para $brilho"
+    //% led.min=1 led.max=9 led.defl=1
+    //% brilho.min=0 brilho.max=1023 brilho.defl=512
+    //% group="LEDs" weight=30
+    export function controlarBrilho(led: number, brilho: number): void {
+        const i = Math.round(led) - 1;
+        if (i < 0 || i >= PINOS_LEDS.length) return;
+        brilho = Math.max(0, Math.min(1023, Math.round(brilho)));
+        estados[i] = brilho > 0;
+        escreverBrilho(PINOS_LEDS[i], brilho);
+    }
+
+    /**
+     * Acende cada LED do Pai Natal, um de cada vez, durante meio segundo.
+     * Serve para ver se todos os LEDs estão bem ligados.
+     */
+    //% blockId=nataltech_painatal_sequencia_verificacao block="sequência de verificação do Pai Natal"
+    //% group="Verificação" weight=20
+    export function sequenciaVerificacao(): void {
+        desligarTudo();
+        for (let led = 1; led <= PINOS_LEDS.length; led++) {
+            definirLed(led, true);
+            basic.pause(500);
+            definirLed(led, false);
+        }
     }
 }
