@@ -291,7 +291,7 @@ namespace paiNatal {
     /**
      * Acende todos os LEDs do Pai Natal.
      */
-    //% blockId=nataltech_painatal_ligar_tudo block="ligar o Pai Natal todo"
+    //% blockId=nataltech_painatal_ligar_tudo block="ligar todos os LEDs"
     //% group="Partes" weight=70
     export function ligarTudo(): void {
         for (let led = 1; led <= PINOS_LEDS.length; led++) definirLed(led, true);
@@ -300,7 +300,7 @@ namespace paiNatal {
     /**
      * Apaga todos os LEDs do Pai Natal.
      */
-    //% blockId=nataltech_painatal_desligar_tudo block="desligar o Pai Natal todo"
+    //% blockId=nataltech_painatal_desligar_tudo block="desligar todos os LEDs"
     //% group="Partes" weight=60
     export function desligarTudo(): void {
         for (let led = 1; led <= PINOS_LEDS.length; led++) definirLed(led, false);
@@ -310,7 +310,7 @@ namespace paiNatal {
      * Acende um LED do Pai Natal pelo número.
      * @param led número do LED, de 1 a 9
      */
-    //% blockId=nataltech_painatal_ligar_led block="ligar LED $led do Pai Natal"
+    //% blockId=nataltech_painatal_ligar_led block="ligar LED $led"
     //% led.min=1 led.max=9 led.defl=1
     //% group="LEDs Pai Natal" weight=150
     export function ligarLed(led: number): void {
@@ -321,7 +321,7 @@ namespace paiNatal {
      * Apaga um LED do Pai Natal pelo número.
      * @param led número do LED, de 1 a 9
      */
-    //% blockId=nataltech_painatal_desligar_led block="desligar LED $led do Pai Natal"
+    //% blockId=nataltech_painatal_desligar_led block="desligar LED $led"
     //% led.min=1 led.max=9 led.defl=1
     //% group="LEDs Pai Natal" weight=140
     export function desligarLed(led: number): void {
@@ -335,7 +335,7 @@ namespace paiNatal {
      * @param led número do LED, de 1 a 9
      * @param brilho de 0 (apagado) a 1023 (brilho máximo)
      */
-    //% blockId=nataltech_painatal_brilho_led block="controlar brilho do LED $led do Pai Natal para $brilho"
+    //% blockId=nataltech_painatal_brilho_led block="controlar brilho do LED $led para $brilho"
     //% led.min=1 led.max=9 led.defl=1
     //% brilho.min=0 brilho.max=1023 brilho.defl=512
     //% group="LEDs Pai Natal" weight=130
@@ -351,7 +351,7 @@ namespace paiNatal {
      * Acende cada LED do Pai Natal, um de cada vez, durante meio segundo.
      * Serve para ver se todos os LEDs estão bem ligados.
      */
-    //% blockId=nataltech_painatal_sequencia_verificacao block="sequência de verificação do Pai Natal"
+    //% blockId=nataltech_painatal_sequencia_verificacao block="sequência de verificação"
     //% group="Verificação" weight=20
     export function sequenciaVerificacao(): void {
         desligarTudo();

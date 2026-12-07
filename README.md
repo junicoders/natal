@@ -38,10 +38,10 @@ também se pode escolher o brilho.
 | 9   | P0   | botas |
 
 Blocos: `ligar [parte]`, `desligar [parte]`, `trocar [parte]`,
-`ligar o Pai Natal todo`, `desligar o Pai Natal todo`,
-`ligar LED … do Pai Natal`, `desligar LED … do Pai Natal`,
-`controlar brilho do LED … do Pai Natal para …`,
-`sequência de verificação do Pai Natal` (acende cada LED meio segundo, um de cada vez).
+`ligar todos os LEDs`, `desligar todos os LEDs`,
+`ligar LED`, `desligar LED`,
+`controlar brilho do LED … para …`,
+`sequência de verificação` (acende cada LED meio segundo, um de cada vez).
 
 > No micro:bit V1 só 3 pinos de cada vez podem ter um brilho a meio (entre 1 e
 > 1022); 0 e 1023 não contam para esse limite.
