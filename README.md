@@ -1,4 +1,4 @@
-# juni-nataltech
+# Junicoders Natal
 
 Blocos MakeCode micro:bit do kit de Natal da Junicoders.
 
