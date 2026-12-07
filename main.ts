@@ -39,7 +39,7 @@ function escreverBrilho(pino: DigitalPin, brilho: number): void {
  *   Estrela  -> vermelho P2, verde P1, azul P0
  */
 //% color="#2e7d32" weight=100 icon="" block="Pinheiro"
-//% groups='["LEDs", "Estrela"]'
+//% groups='["LEDs Árvore", "RGB Estrela"]'
 namespace pinheiro {
     const PINOS_LEDS = [
         DigitalPin.P13,
@@ -70,7 +70,7 @@ namespace pinheiro {
      */
     //% blockId=nataltech_pinheiro_ligar_led block="ligar LED $led"
     //% led.min=1 led.max=6 led.defl=1
-    //% group="LEDs" weight=100
+    //% group="LEDs Árvore" weight=100
     export function ligarLed(led: number): void {
         definirLed(led, true);
     }
@@ -81,7 +81,7 @@ namespace pinheiro {
      */
     //% blockId=nataltech_pinheiro_desligar_led block="desligar LED $led"
     //% led.min=1 led.max=6 led.defl=1
-    //% group="LEDs" weight=90
+    //% group="LEDs Árvore" weight=90
     export function desligarLed(led: number): void {
         definirLed(led, false);
     }
@@ -90,9 +90,9 @@ namespace pinheiro {
      * Se o LED está aceso apaga-o, se está apagado acende-o.
      * @param led número do LED, de 1 a 6
      */
-    //% blockId=nataltech_pinheiro_trocar_led block="trocar LED $led"
+    //% blockId=nataltech_pinheiro_trocar_led block="inverter LED $led"
     //% led.min=1 led.max=6 led.defl=1
-    //% group="LEDs" weight=80
+    //% group="LEDs Árvore" weight=80
     export function trocarLed(led: number): void {
         const i = Math.round(led) - 1;
         if (i < 0 || i >= PINOS_LEDS.length) return;
@@ -110,7 +110,7 @@ namespace pinheiro {
     //% blockId=nataltech_pinheiro_brilho_led block="controlar brilho do LED $led para $brilho"
     //% led.min=1 led.max=6 led.defl=1
     //% brilho.min=0 brilho.max=1023 brilho.defl=512
-    //% group="LEDs" weight=75
+    //% group="LEDs Árvore" weight=75
     export function controlarBrilho(led: number, brilho: number): void {
         const i = Math.round(led) - 1;
         if (i < 0 || i >= PINOS_LEDS.length) return;
@@ -123,7 +123,7 @@ namespace pinheiro {
      * Acende todos os LEDs do pinheiro.
      */
     //% blockId=nataltech_pinheiro_ligar_todos block="ligar todos os LEDs"
-    //% group="LEDs" weight=70
+    //% group="LEDs Árvore" weight=70
     export function ligarTodos(): void {
         for (let led = 1; led <= PINOS_LEDS.length; led++) definirLed(led, true);
     }
@@ -132,7 +132,7 @@ namespace pinheiro {
      * Apaga todos os LEDs do pinheiro.
      */
     //% blockId=nataltech_pinheiro_desligar_todos block="desligar todos os LEDs"
-    //% group="LEDs" weight=60
+    //% group="LEDs Árvore" weight=60
     export function desligarTodos(): void {
         for (let led = 1; led <= PINOS_LEDS.length; led++) definirLed(led, false);
     }
@@ -168,7 +168,7 @@ namespace pinheiro {
      * @param cor a cor da estrela
      */
     //% blockId=nataltech_pinheiro_estrela_cor block="estrela cor $cor"
-    //% group="Estrela" weight=50
+    //% group="RGB Estrela" weight=50
     export function estrelaCor(cor: CorEstrela): void {
         estrelaRgb((cor >> 16) & 0xFF, (cor >> 8) & 0xFF, cor & 0xFF);
     }
@@ -177,11 +177,11 @@ namespace pinheiro {
      * Acende a estrela misturando vermelho, verde e azul (cada um de 0 a 255).
      */
     //% blockId=nataltech_pinheiro_estrela_rgb
-    //% block="estrela vermelho $vermelho verde $verde azul $azul"
+    //% block="controlar brilho da estrela R $vermelho G $verde B $azul"
     //% vermelho.min=0 vermelho.max=255 vermelho.defl=255
     //% verde.min=0 verde.max=255 verde.defl=0
     //% azul.min=0 azul.max=255 azul.defl=0
-    //% group="Estrela" weight=40 inlineInputMode=inline
+    //% group="RGB Estrela" weight=40 inlineInputMode=inline
     export function estrelaRgb(vermelho: number, verde: number, azul: number): void {
         escreverCor(AnalogPin.P2, vermelho);
         escreverCor(AnalogPin.P1, verde);
@@ -191,8 +191,8 @@ namespace pinheiro {
     /**
      * Apaga a estrela.
      */
-    //% blockId=nataltech_pinheiro_apagar_estrela block="apagar estrela"
-    //% group="Estrela" weight=30
+    //% blockId=nataltech_pinheiro_apagar_estrela block="desligar estrela"
+    //% group="RGB Estrela" weight=30
     export function apagarEstrela(): void {
         estrelaRgb(0, 0, 0);
     }
@@ -219,7 +219,7 @@ enum PartePaiNatal {
  *   botas = LEDs 1 e 9, mãos = 2 e 5, cinto = 3, gorro = 4, saco = 6, 7 e 8
  */
 //% color="#c62828" weight=90 icon="" block="Pai Natal"
-//% groups='["Partes", "LEDs"]'
+//% groups='["LEDs Pai Natal", "Partes"]'
 namespace paiNatal {
     const PINOS_LEDS = [
         DigitalPin.P13,
@@ -312,7 +312,7 @@ namespace paiNatal {
      */
     //% blockId=nataltech_painatal_ligar_led block="ligar LED $led do Pai Natal"
     //% led.min=1 led.max=9 led.defl=1
-    //% group="LEDs" weight=50
+    //% group="LEDs Pai Natal" weight=150
     export function ligarLed(led: number): void {
         definirLed(led, true);
     }
@@ -323,7 +323,7 @@ namespace paiNatal {
      */
     //% blockId=nataltech_painatal_desligar_led block="desligar LED $led do Pai Natal"
     //% led.min=1 led.max=9 led.defl=1
-    //% group="LEDs" weight=40
+    //% group="LEDs Pai Natal" weight=140
     export function desligarLed(led: number): void {
         definirLed(led, false);
     }
@@ -338,7 +338,7 @@ namespace paiNatal {
     //% blockId=nataltech_painatal_brilho_led block="controlar brilho do LED $led do Pai Natal para $brilho"
     //% led.min=1 led.max=9 led.defl=1
     //% brilho.min=0 brilho.max=1023 brilho.defl=512
-    //% group="LEDs" weight=30
+    //% group="LEDs Pai Natal" weight=130
     export function controlarBrilho(led: number, brilho: number): void {
         const i = Math.round(led) - 1;
         if (i < 0 || i >= PINOS_LEDS.length) return;
