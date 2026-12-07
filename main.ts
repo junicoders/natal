@@ -35,7 +35,7 @@ function escreverBrilho(pino: DigitalPin, brilho: number): void {
  * Pinheiro: 6 LEDs na árvore e uma estrela RGB no topo.
  *
  * Ligações:
- *   LED 1..6 -> P13, P14, P15, P16, P8, P9
+ *   LED 1..6 -> P13, P14, P15, P16, P9, P8
  *   Estrela  -> vermelho P2, verde P1, azul P0
  */
 //% color="#2e7d32" weight=100 icon="" block="Pinheiro"
@@ -46,8 +46,8 @@ namespace pinheiro {
         DigitalPin.P14,
         DigitalPin.P15,
         DigitalPin.P16,
-        DigitalPin.P8,
-        DigitalPin.P9
+        DigitalPin.P9,
+        DigitalPin.P8
     ];
     const estados = [false, false, false, false, false, false];
 
@@ -215,7 +215,7 @@ enum PartePaiNatal {
  * Pai Natal: 9 LEDs (todos digitais) espalhados pelo boneco.
  *
  * Ligações:
- *   LED 1..9 -> P13, P14, P15, P16, P8, P9, P2, P1, P0
+ *   LED 1..9 -> P13, P14, P15, P16, P9, P8, P2, P1, P0
  *   botas = LEDs 1 e 9, mãos = 2 e 5, cinto = 3, gorro = 4, saco = 6, 7 e 8
  */
 //% color="#c62828" weight=90 icon="" block="Pai Natal"
@@ -226,8 +226,8 @@ namespace paiNatal {
         DigitalPin.P14,
         DigitalPin.P15,
         DigitalPin.P16,
-        DigitalPin.P8,
         DigitalPin.P9,
+        DigitalPin.P8,
         DigitalPin.P2,
         DigitalPin.P1,
         DigitalPin.P0

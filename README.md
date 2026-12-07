@@ -10,8 +10,8 @@ Blocos MakeCode micro:bit do kit de Natal da Junicoders.
 | LED 2           | P14  |
 | LED 3           | P15  |
 | LED 4           | P16  |
-| LED 5           | P8   |
-| LED 6           | P9   |
+| LED 5           | P9   |
+| LED 6           | P8   |
 | Estrela (R/G/B) | P2 / P1 / P0 |
 
 Blocos: `ligar LED`, `desligar LED`, `trocar LED`,
@@ -31,8 +31,8 @@ também se pode escolher o brilho.
 | 2   | P14  | mãos  |
 | 3   | P15  | cinto |
 | 4   | P16  | gorro |
-| 5   | P8   | mãos  |
-| 6   | P9   | saco  |
+| 5   | P9   | mãos  |
+| 6   | P8   | saco  |
 | 7   | P2   | saco  |
 | 8   | P1   | saco  |
 | 9   | P0   | botas |
