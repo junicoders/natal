@@ -15,7 +15,7 @@ Blocos MakeCode micro:bit do kit de Natal da Junicoders.
 | Estrela (R/G/B) | P2 / P1 / P0 |
 
 Blocos: `ligar LED`, `desligar LED`, `inverter LED`,
-`controlar brilho do LED … para …` (gravação analógica, 0 a 1023),
+`controlar brilho do LED … para …` (0 a 1023),
 `ligar todos os LEDs`, `desligar todos os LEDs`, `inverter todos os LEDs`, `estrela cor`,
 `inverter estrela cor …` (se a estrela está apagada acende com essa cor, se está acesa apaga),
 `controlar brilho da estrela R … G … B …`, `desligar estrela`,
@@ -24,7 +24,7 @@ estrela em vermelho, verde e azul).
 
 ## Pai Natal
 
-Os LEDs ligam e desligam; com `controlar brilho` (gravação analógica, 0 a 1023)
+Os LEDs ligam e desligam; com `controlar brilho` (0 a 1023)
 também se pode escolher o brilho.
 
 | LED | Pino | Parte |
@@ -45,8 +45,11 @@ Blocos: `ligar LED`, `desligar LED`, `inverter LED`,
 `ligar [parte]`, `desligar [parte]`, `inverter [parte]`,
 `sequência de verificação` (acende cada LED meio segundo, um de cada vez).
 
-> No micro:bit V1 só 3 pinos de cada vez podem ter um brilho a meio (entre 1 e
-> 1022); 0 e 1023 não contam para esse limite.
+> O brilho dos LEDs é feito por software (uma tarefa em segundo plano liga e
+> desliga cada LED 1000 vezes por segundo), por isso todos os LEDs podem ter um
+> brilho a meio ao mesmo tempo. Enquanto há LEDs a meio brilho, o resto do
+> programa corre aos bocadinhos (a cada ~20 ms). A estrela continua a usar os
+> canais PWM do micro:bit.
 
 > O Pinheiro e o Pai Natal usam os mesmos pinos: cada um vai no seu micro:bit,
 > e um programa deve usar só um dos dois separadores.

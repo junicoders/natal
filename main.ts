@@ -23,12 +23,100 @@ enum CorEstrela {
     Branco = 0xFFFFFF
 }
 
-// Gravação analógica num LED (0..1023). Nos extremos usa escrita digital, que
-// liberta o canal PWM: o micro:bit V1 só tem 3 para todos os pinos.
+// ---------------------------------------------------------------------------
+// Brilho dos LEDs por software.
+//
+// O micro:bit só tem 3 (V1) ou 4 (V2) canais PWM para gravação analógica, e com
+// mais LEDs a meio brilho os primeiros começavam a piscar. Por isso o brilho dos
+// LEDs não usa os canais: uma tarefa em segundo plano acende os LEDs e apaga
+// cada um no seu momento, 1000 vezes por segundo. O olho vê a média, ou seja,
+// um LED aceso 30% do tempo parece fraco. Funciona com todos os LEDs ao mesmo
+// tempo. Brilho 0 e 1023 são só desligar/ligar e não precisam da tarefa.
+// A estrela RGB continua a usar os canais PWM (são só 3 pinos).
+// ---------------------------------------------------------------------------
+
+const PERIODO_BRILHO = 1000;   // µs por ciclo
+const CICLOS_SEGUIDOS = 20;    // ciclos (~20 ms) antes de dar a vez ao resto do programa
+
+let pinosBrilho: DigitalPin[] = [];
+let valoresBrilho: number[] = [];   // 1..1022, na mesma ordem de pinosBrilho
+let ordemPinos: DigitalPin[] = [];  // os mesmos pinos, por ordem de apagar
+let ordemTempos: number[] = [];     // µs aceso em cada ciclo, por ordem crescente
+let brilhoMudou = false;
+let tarefaBrilhoIniciada = false;
+
+// Tira um pino do brilho por software (passa a ser só ligado/desligado).
+function tirarBrilho(pino: DigitalPin): void {
+    const i = pinosBrilho.indexOf(pino);
+    if (i < 0) return;
+    pinosBrilho.removeAt(i);
+    valoresBrilho.removeAt(i);
+    brilhoMudou = true;
+}
+
+// Brilho de um LED, de 0 (apagado) a 1023 (aceso no máximo).
 function escreverBrilho(pino: DigitalPin, brilho: number): void {
-    if (brilho <= 0) pins.digitalWritePin(pino, 0);
-    else if (brilho >= 1023) pins.digitalWritePin(pino, 1);
-    else pins.analogWritePin(pino as number as AnalogPin, brilho);
+    if (brilho <= 0 || brilho >= 1023) {
+        tirarBrilho(pino);
+        pins.digitalWritePin(pino, brilho <= 0 ? 0 : 1);
+        return;
+    }
+    const i = pinosBrilho.indexOf(pino);
+    if (i >= 0) {
+        if (valoresBrilho[i] == brilho) return;
+        valoresBrilho[i] = brilho;
+    } else {
+        pinosBrilho.push(pino);
+        valoresBrilho.push(brilho);
+    }
+    brilhoMudou = true;
+    iniciarTarefaBrilho();
+}
+
+// Ordena os LEDs pelo tempo que ficam acesos em cada ciclo.
+function prepararOrdem(): void {
+    ordemPinos = [];
+    ordemTempos = [];
+    for (let i = 0; i < pinosBrilho.length; i++) {
+        const tempo = Math.idiv(valoresBrilho[i] * PERIODO_BRILHO, 1023);
+        let j = ordemTempos.length;
+        while (j > 0 && ordemTempos[j - 1] > tempo) j--;
+        ordemTempos.insertAt(j, tempo);
+        ordemPinos.insertAt(j, pinosBrilho[i]);
+    }
+    brilhoMudou = false;
+}
+
+function iniciarTarefaBrilho(): void {
+    if (tarefaBrilhoIniciada) return;
+    tarefaBrilhoIniciada = true;
+    control.inBackground(() => {
+        while (true) {
+            // As mudanças de brilho só acontecem quando esta tarefa dá a vez,
+            // por isso as listas não mudam a meio dos ciclos.
+            if (brilhoMudou) prepararOrdem();
+            const n = ordemPinos.length;
+            if (n == 0) {
+                basic.pause(20);
+                continue;
+            }
+            for (let ciclo = 0; ciclo < CICLOS_SEGUIDOS; ciclo++) {
+                for (let k = 0; k < n; k++) pins.digitalWritePin(ordemPinos[k], 1);
+                let agora = 0;
+                for (let k = 0; k < n; k++) {
+                    const fim = ordemTempos[k];
+                    if (fim > agora) {
+                        control.waitMicros(fim - agora);
+                        agora = fim;
+                    }
+                    pins.digitalWritePin(ordemPinos[k], 0);
+                }
+                if (PERIODO_BRILHO > agora) control.waitMicros(PERIODO_BRILHO - agora);
+            }
+            // Dá a vez ao resto do programa (botões, para sempre, música...).
+            basic.pause(0);
+        }
+    });
 }
 
 /**
@@ -64,7 +152,7 @@ namespace pinheiro {
         const i = Math.round(led) - 1;
         if (i < 0 || i >= PINOS_LEDS.length) return;
         estados[i] = ligado;
-        pins.digitalWritePin(PINOS_LEDS[i], ligado ? 1 : 0);
+        escreverBrilho(PINOS_LEDS[i], ligado ? 1023 : 0);
     }
 
     /**
@@ -103,10 +191,9 @@ namespace pinheiro {
     }
 
     /**
-     * Controla o brilho de um LED do pinheiro com gravação analógica.
+     * Controla o brilho de um LED do pinheiro.
      * 0 apaga o LED e 1023 acende-o no máximo.
-     * No micro:bit V1 só 3 pinos de cada vez podem ter um brilho a meio
-     * (e a estrela também os usa).
+     * Todos os LEDs podem ter um brilho a meio ao mesmo tempo.
      * @param led número do LED, de 1 a 6
      * @param brilho de 0 (apagado) a 1023 (brilho máximo)
      */
@@ -280,7 +367,7 @@ namespace paiNatal {
         const i = Math.round(led) - 1;
         if (i < 0 || i >= PINOS_LEDS.length) return;
         estados[i] = ligado;
-        pins.digitalWritePin(PINOS_LEDS[i], ligado ? 1 : 0);
+        escreverBrilho(PINOS_LEDS[i], ligado ? 1023 : 0);
     }
 
     function definirParte(parte: PartePaiNatal, ligado: boolean): void {
@@ -384,9 +471,9 @@ namespace paiNatal {
     }
 
     /**
-     * Controla o brilho de um LED do Pai Natal com gravação analógica.
+     * Controla o brilho de um LED do Pai Natal.
      * 0 apaga o LED e 1023 acende-o no máximo.
-     * No micro:bit V1 só 3 LEDs de cada vez podem ter um brilho a meio.
+     * Todos os LEDs podem ter um brilho a meio ao mesmo tempo.
      * @param led número do LED, de 1 a 9
      * @param brilho de 0 (apagado) a 1023 (brilho máximo)
      */
