@@ -138,18 +138,27 @@ namespace pinheiro {
     }
 
     /**
-     * Acende cada LED do pinheiro, um de cada vez, durante meio segundo.
-     * Serve para ver se todos os LEDs estão bem ligados.
+     * Acende cada LED do pinheiro, um de cada vez, durante meio segundo, e
+     * depois a estrela em vermelho, verde e azul.
+     * Serve para ver se todos os LEDs e as três cores da estrela estão bem ligados.
      */
     //% blockId=nataltech_pinheiro_sequencia_verificacao block="sequência de verificação"
     //% group="Verificação" weight=20
     export function sequenciaVerificacao(): void {
         desligarTodos();
+        apagarEstrela();
         for (let led = 1; led <= PINOS_LEDS.length; led++) {
             definirLed(led, true);
             basic.pause(500);
             definirLed(led, false);
         }
+        estrelaRgb(255, 0, 0);
+        basic.pause(500);
+        estrelaRgb(0, 255, 0);
+        basic.pause(500);
+        estrelaRgb(0, 0, 255);
+        basic.pause(500);
+        apagarEstrela();
     }
 
     // Escreve uma cor (0..255) num pino da estrela. Nos extremos usa escrita
@@ -360,5 +369,153 @@ namespace paiNatal {
             basic.pause(500);
             definirLed(led, false);
         }
+    }
+}
+
+enum MusicaNatal
+{
+    //% block="1"
+    Musica1 = 1,
+    //% block="2"
+    Musica2 = 2,
+    //% block="3"
+    Musica3 = 3,
+    //% block="4"
+    Musica4 = 4
+}
+
+/**
+ * Música Natal: músicas de Natal que tocam sozinhas, em repetição e em segundo
+ * plano, no altifalante do micro:bit (V2). O programa continua enquanto a música
+ * toca, por isso dá para acender o pinheiro ao som da música.
+ *
+ * Músicas: 1 = Jingle Bells, 2 = We Wish You a Merry Christmas, 3 = Noite Feliz, 4 = Deck the Halls.
+ * O pino P0 fica sem som (é o azul da estrela e o LED 9 do Pai Natal).
+ */
+//% color="#6a1b9a" weight=80 icon="\uf001" block="Música Natal"
+namespace musicaNatal {
+    // Cada vez que se toca ou pára uma música, a geração muda: o ciclo em
+    // segundo plano da música anterior vê isso e termina.
+    let geracao = 0;
+
+    // [frequências (Hz), durações (ms), [um tempo (ms), silêncio entre notas (ms)]]
+    function dadosMusica(musica: MusicaNatal): number[][] {
+        switch (musica) {
+        // Jingle Bells: 51 notas, um tempo = 350 ms
+        case MusicaNatal.Musica1:
+            return [
+                [
+                    330, 330, 330, 330, 330, 330, 330, 392, 262, 294, 330, 349,
+                    349, 349, 349, 349, 330, 330, 330, 330, 330, 294, 294, 330,
+                    294, 392, 330, 330, 330, 330, 330, 330, 330, 392, 262, 294,
+                    330, 349, 349, 349, 349, 349, 330, 330, 330, 330, 392, 392,
+                    349, 294, 262
+                ],
+                [
+                    350, 350, 700, 350, 350, 700, 350, 350, 525, 175, 1400, 350,
+                    350, 525, 175, 350, 350, 350, 175, 175, 350, 350, 350, 350,
+                    700, 700, 350, 350, 700, 350, 350, 700, 350, 350, 525, 175,
+                    1400, 350, 350, 525, 175, 350, 350, 350, 175, 175, 350, 350,
+                    350, 350, 1400
+                ],
+                [350, 30]
+            ];
+        // We Wish You a Merry Christmas: 30 notas, um tempo = 400 ms
+        case MusicaNatal.Musica2:
+            return [
+                [
+                    392, 523, 523, 587, 523, 494, 440, 440, 440, 587, 587, 659,
+                    587, 523, 494, 392, 392, 659, 659, 698, 659, 587, 523, 440,
+                    392, 392, 440, 587, 494, 523
+                ],
+                [
+                    400, 400, 200, 200, 200, 200, 400, 400, 400, 400, 200, 200,
+                    200, 200, 400, 400, 400, 400, 200, 200, 200, 200, 400, 400,
+                    200, 200, 400, 400, 400, 800
+                ],
+                [400, 25]
+            ];
+        // Noite Feliz: 46 notas, um tempo = 280 ms
+        case MusicaNatal.Musica3:
+            return [
+                [
+                    392, 440, 392, 330, 392, 440, 392, 330, 587, 587, 494, 523,
+                    523, 392, 440, 440, 523, 494, 440, 392, 440, 392, 330, 440,
+                    440, 523, 494, 440, 392, 440, 392, 330, 587, 587, 698, 587,
+                    494, 523, 659, 523, 392, 330, 392, 349, 294, 262
+                ],
+                [
+                    420, 140, 280, 840, 420, 140, 280, 840, 560, 280, 840, 560,
+                    280, 840, 560, 280, 420, 140, 280, 420, 140, 280, 840, 560,
+                    280, 420, 140, 280, 420, 140, 280, 840, 560, 280, 420, 140,
+                    280, 840, 840, 280, 280, 280, 420, 140, 280, 1680
+                ],
+                [280, 20]
+            ];
+        // Deck the Halls: 68 notas, um tempo = 430 ms
+        case MusicaNatal.Musica4:
+            return [
+                [
+                    392, 349, 330, 294, 262, 294, 330, 262, 294, 330, 349, 294,
+                    330, 294, 262, 247, 262, 392, 349, 330, 294, 262, 294, 330,
+                    262, 294, 330, 349, 294, 330, 294, 262, 247, 262, 294, 330,
+                    349, 294, 330, 349, 392, 294, 330, 370, 392, 440, 494, 523,
+                    494, 440, 392, 392, 349, 330, 294, 262, 294, 330, 262, 440,
+                    440, 440, 440, 392, 349, 330, 294, 262
+                ],
+                [
+                    645, 215, 430, 430, 430, 430, 430, 430, 215, 215, 215, 215,
+                    645, 215, 430, 430, 860, 645, 215, 430, 430, 430, 430, 430,
+                    430, 215, 215, 215, 215, 645, 215, 430, 430, 860, 645, 215,
+                    430, 430, 645, 215, 430, 430, 215, 215, 430, 215, 215, 430,
+                    430, 430, 860, 645, 215, 430, 430, 430, 430, 430, 430, 215,
+                    215, 215, 215, 645, 215, 430, 430, 860
+                ],
+                [430, 25]
+            ];
+        }
+        return [[], [], [400, 25]];
+    }
+
+    /**
+     * Toca uma música de Natal em repetição, em segundo plano, até se usar
+     * "parar música" ou tocar outra música.
+     * @param musica a música a tocar
+     */
+    //% blockId=nataltech_musica_tocar block="tocar música $musica"
+    //% weight=100
+    export function tocar(musica: MusicaNatal): void {
+        parar();
+        const minha = geracao;
+        const dados = dadosMusica(musica);
+        const notas = dados[0];
+        const duracoes = dados[1];
+        const tempo = dados[2][0];
+        const silencio = dados[2][1];
+        if (notas.length == 0) return;
+        pins.setAudioPinEnabled(false);
+        music.setBuiltInSpeakerEnabled(true);
+        control.inBackground(() => {
+            while (geracao == minha) {
+                for (let i = 0; i < notas.length; i++) {
+                    if (geracao != minha) return;
+                    music.playTone(notas[i], duracoes[i] - silencio);
+                    if (geracao != minha) return;
+                    basic.pause(silencio);
+                }
+                // Pausa de dois tempos antes de recomeçar.
+                basic.pause(tempo * 2);
+            }
+        });
+    }
+
+    /**
+     * Pára a música que estiver a tocar.
+     */
+    //% blockId=nataltech_musica_parar block="parar música"
+    //% weight=90
+    export function parar(): void {
+        geracao++;
+        music.stopAllSounds();
     }
 }

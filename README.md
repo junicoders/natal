@@ -18,7 +18,8 @@ Blocos: `ligar LED`, `desligar LED`, `inverter LED`,
 `controlar brilho do LED … para …` (gravação analógica, 0 a 1023),
 `ligar todos os LEDs`, `desligar todos os LEDs`, `estrela cor`,
 `controlar brilho da estrela R … G … B …`, `desligar estrela`,
-`sequência de verificação` (acende cada LED meio segundo, um de cada vez).
+`sequência de verificação` (acende cada LED meio segundo, um de cada vez, e depois a
+estrela em vermelho, verde e azul).
 
 ## Pai Natal
 
@@ -56,3 +57,19 @@ No MakeCode, **Extensões** → colar o endereço deste repositório.
 #### Metadata (used for search, rendering)
 
 * for PXT/microbit
+
+## Música Natal
+
+Músicas de Natal que tocam em repetição, em segundo plano, no altifalante do
+micro:bit (V2). O programa continua a correr enquanto a música toca.
+
+| Música | |
+|--------|---|
+| 1 | Jingle Bells |
+| 2 | We Wish You a Merry Christmas |
+| 3 | Noite Feliz |
+| 4 | Deck the Halls |
+
+Blocos: `tocar música [1..4]` (pára a que estiver a tocar e começa a nova) e
+`parar música`. O pino P0 fica sem som, porque é o azul da estrela e o LED 9 do
+Pai Natal.
