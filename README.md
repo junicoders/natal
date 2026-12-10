@@ -18,7 +18,8 @@ Blocos: `ligar LED`, `desligar LED`, `inverter LED`,
 `controlar brilho do LED … para …` (gravação analógica, 0 a 1023),
 `ligar todos os LEDs`, `desligar todos os LEDs`, `estrela cor`,
 `controlar brilho da estrela R … G … B …`, `desligar estrela`,
-`sequência de verificação` (acende cada LED meio segundo, um de cada vez).
+`sequência de verificação` (acende cada LED meio segundo, um de cada vez, e depois a
+estrela em vermelho, verde e azul).
 
 ## Pai Natal
 

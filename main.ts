@@ -138,18 +138,27 @@ namespace pinheiro {
     }
 
     /**
-     * Acende cada LED do pinheiro, um de cada vez, durante meio segundo.
-     * Serve para ver se todos os LEDs estão bem ligados.
+     * Acende cada LED do pinheiro, um de cada vez, durante meio segundo, e
+     * depois a estrela em vermelho, verde e azul.
+     * Serve para ver se todos os LEDs e as três cores da estrela estão bem ligados.
      */
     //% blockId=nataltech_pinheiro_sequencia_verificacao block="sequência de verificação"
     //% group="Verificação" weight=20
     export function sequenciaVerificacao(): void {
         desligarTodos();
+        apagarEstrela();
         for (let led = 1; led <= PINOS_LEDS.length; led++) {
             definirLed(led, true);
             basic.pause(500);
             definirLed(led, false);
         }
+        estrelaRgb(255, 0, 0);
+        basic.pause(500);
+        estrelaRgb(0, 255, 0);
+        basic.pause(500);
+        estrelaRgb(0, 0, 255);
+        basic.pause(500);
+        apagarEstrela();
     }
 
     // Escreve uma cor (0..255) num pino da estrela. Nos extremos usa escrita
