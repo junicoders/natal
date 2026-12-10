@@ -16,7 +16,8 @@ Blocos MakeCode micro:bit do kit de Natal da Junicoders.
 
 Blocos: `ligar LED`, `desligar LED`, `inverter LED`,
 `controlar brilho do LED … para …` (gravação analógica, 0 a 1023),
-`ligar todos os LEDs`, `desligar todos os LEDs`, `estrela cor`,
+`ligar todos os LEDs`, `desligar todos os LEDs`, `inverter todos os LEDs`, `estrela cor`,
+`inverter estrela cor …` (se a estrela está apagada acende com essa cor, se está acesa apaga),
 `controlar brilho da estrela R … G … B …`, `desligar estrela`,
 `sequência de verificação` (acende cada LED meio segundo, um de cada vez, e depois a
 estrela em vermelho, verde e azul).
@@ -38,10 +39,10 @@ também se pode escolher o brilho.
 | 8   | P1   | saco  |
 | 9   | P0   | botas |
 
-Blocos: `ligar [parte]`, `desligar [parte]`, `trocar [parte]`,
-`ligar todos os LEDs`, `desligar todos os LEDs`,
-`ligar LED`, `desligar LED`,
+Blocos: `ligar LED`, `desligar LED`, `inverter LED`,
 `controlar brilho do LED … para …`,
+`ligar todos os LEDs`, `desligar todos os LEDs`, `inverter todos os LEDs`,
+`ligar [parte]`, `desligar [parte]`, `inverter [parte]`,
 `sequência de verificação` (acende cada LED meio segundo, um de cada vez).
 
 > No micro:bit V1 só 3 pinos de cada vez podem ter um brilho a meio (entre 1 e

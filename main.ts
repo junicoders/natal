@@ -57,6 +57,9 @@ namespace pinheiro {
      */
     const ESTRELA_ANODO_COMUM = false;
 
+    // true quando a estrela tem alguma cor acesa (para "inverter estrela").
+    let estrelaLigada = false;
+
     function definirLed(led: number, ligado: boolean): void {
         const i = Math.round(led) - 1;
         if (i < 0 || i >= PINOS_LEDS.length) return;
@@ -138,6 +141,15 @@ namespace pinheiro {
     }
 
     /**
+     * Inverte cada LED do pinheiro: os acesos apagam-se e os apagados acendem-se.
+     */
+    //% blockId=nataltech_pinheiro_inverter_todos block="inverter todos os LEDs"
+    //% group="LEDs Árvore" weight=55
+    export function inverterTodos(): void {
+        for (let led = 1; led <= PINOS_LEDS.length; led++) definirLed(led, !estados[led - 1]);
+    }
+
+    /**
      * Acende cada LED do pinheiro, um de cada vez, durante meio segundo, e
      * depois a estrela em vermelho, verde e azul.
      * Serve para ver se todos os LEDs e as três cores da estrela estão bem ligados.
@@ -183,6 +195,17 @@ namespace pinheiro {
     }
 
     /**
+     * Se a estrela está apagada acende-a com a cor escolhida; se está acesa apaga-a.
+     * @param cor a cor com que a estrela acende
+     */
+    //% blockId=nataltech_pinheiro_inverter_estrela block="inverter estrela cor $cor"
+    //% group="RGB Estrela" weight=45
+    export function inverterEstrela(cor: CorEstrela): void {
+        if (estrelaLigada) apagarEstrela();
+        else estrelaCor(cor);
+    }
+
+    /**
      * Acende a estrela misturando vermelho, verde e azul (cada um de 0 a 255).
      */
     //% blockId=nataltech_pinheiro_estrela_rgb
@@ -192,6 +215,7 @@ namespace pinheiro {
     //% azul.min=0 azul.max=255 azul.defl=0
     //% group="RGB Estrela" weight=40 inlineInputMode=inline
     export function estrelaRgb(vermelho: number, verde: number, azul: number): void {
+        estrelaLigada = Math.round(vermelho) > 0 || Math.round(verde) > 0 || Math.round(azul) > 0;
         escreverCor(AnalogPin.P2, vermelho);
         escreverCor(AnalogPin.P1, verde);
         escreverCor(AnalogPin.P0, azul);
@@ -287,9 +311,9 @@ namespace paiNatal {
 
     /**
      * Se a parte está acesa apaga-a, se está apagada acende-a.
-     * @param parte a parte a trocar
+     * @param parte a parte a inverter
      */
-    //% blockId=nataltech_painatal_trocar_parte block="trocar $parte"
+    //% blockId=nataltech_painatal_trocar_parte block="inverter $parte"
     //% group="Partes" weight=80
     export function trocar(parte: PartePaiNatal): void {
         const leds = LEDS_DAS_PARTES[parte];
@@ -301,7 +325,7 @@ namespace paiNatal {
      * Acende todos os LEDs do Pai Natal.
      */
     //% blockId=nataltech_painatal_ligar_tudo block="ligar todos os LEDs"
-    //% group="Partes" weight=70
+    //% group="LEDs Pai Natal" weight=120
     export function ligarTudo(): void {
         for (let led = 1; led <= PINOS_LEDS.length; led++) definirLed(led, true);
     }
@@ -310,9 +334,18 @@ namespace paiNatal {
      * Apaga todos os LEDs do Pai Natal.
      */
     //% blockId=nataltech_painatal_desligar_tudo block="desligar todos os LEDs"
-    //% group="Partes" weight=60
+    //% group="LEDs Pai Natal" weight=110
     export function desligarTudo(): void {
         for (let led = 1; led <= PINOS_LEDS.length; led++) definirLed(led, false);
+    }
+
+    /**
+     * Inverte cada LED do Pai Natal: os acesos apagam-se e os apagados acendem-se.
+     */
+    //% blockId=nataltech_painatal_inverter_todos block="inverter todos os LEDs"
+    //% group="LEDs Pai Natal" weight=105
+    export function inverterTodos(): void {
+        for (let led = 1; led <= PINOS_LEDS.length; led++) definirLed(led, !estados[led - 1]);
     }
 
     /**
@@ -335,6 +368,19 @@ namespace paiNatal {
     //% group="LEDs Pai Natal" weight=140
     export function desligarLed(led: number): void {
         definirLed(led, false);
+    }
+
+    /**
+     * Se o LED está aceso apaga-o, se está apagado acende-o.
+     * @param led número do LED, de 1 a 9
+     */
+    //% blockId=nataltech_painatal_inverter_led block="inverter LED $led"
+    //% led.min=1 led.max=9 led.defl=1
+    //% group="LEDs Pai Natal" weight=135
+    export function inverterLed(led: number): void {
+        const i = Math.round(led) - 1;
+        if (i < 0 || i >= PINOS_LEDS.length) return;
+        definirLed(led, !estados[i]);
     }
 
     /**
