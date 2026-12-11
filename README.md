@@ -64,8 +64,9 @@ No MakeCode, **Extensões** → colar o endereço deste repositório.
 
 ## Música Natal
 
-Músicas de Natal que tocam em repetição, em segundo plano, no altifalante do
-micro:bit (V2). O programa continua a correr enquanto a música toca.
+Músicas de Natal que tocam uma vez, em segundo plano, no altifalante do
+micro:bit (V2). O programa continua a correr enquanto a música toca. Para a
+música repetir, põe-se `tocar música` num ciclo (por exemplo `para sempre`).
 
 | Música | |
 |--------|---|
@@ -74,6 +75,7 @@ micro:bit (V2). O programa continua a correr enquanto a música toca.
 | 3 | Noite Feliz |
 | 4 | Deck the Halls |
 
-Blocos: `tocar música [1..4]` (pára a que estiver a tocar e começa a nova) e
-`parar música`. O pino P0 fica sem som, porque é o azul da estrela e o LED 9 do
+Blocos: `tocar música [1..4]` e `parar música`. Se a mesma música já estiver a
+tocar, `tocar música` deixa-a acabar (é isso que a faz repetir num ciclo); uma
+música diferente pára a que estiver a tocar e começa a nova. O pino P0 fica sem som, porque é o azul da estrela e o LED 9 do
 Pai Natal.

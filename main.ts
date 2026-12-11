@@ -518,9 +518,10 @@ enum MusicaNatal
 }
 
 /**
- * Música Natal: músicas de Natal que tocam sozinhas, em repetição e em segundo
- * plano, no altifalante do micro:bit (V2). O programa continua enquanto a música
- * toca, por isso dá para acender o pinheiro ao som da música.
+ * Música Natal: músicas de Natal que tocam uma vez, em segundo plano, no
+ * altifalante do micro:bit (V2). O programa continua enquanto a música toca, por
+ * isso dá para acender o pinheiro ao som da música. Para repetir, põe-se o bloco
+ * num ciclo (por exemplo "para sempre").
  *
  * Músicas: 1 = Jingle Bells, 2 = We Wish You a Merry Christmas, 3 = Noite Feliz, 4 = Deck the Halls.
  * O pino P0 fica sem som (é o azul da estrela e o LED 9 do Pai Natal).
@@ -530,6 +531,8 @@ namespace musicaNatal {
     // Cada vez que se toca ou pára uma música, a geração muda: o ciclo em
     // segundo plano da música anterior vê isso e termina.
     let geracao = 0;
+    // A música que está a tocar agora (0 = nenhuma).
+    let musicaAtual = 0;
 
     // [frequências (Hz), durações (ms), [um tempo (ms), silêncio entre notas (ms)]]
     function dadosMusica(musica: MusicaNatal): number[][] {
@@ -611,13 +614,15 @@ namespace musicaNatal {
     }
 
     /**
-     * Toca uma música de Natal em repetição, em segundo plano, até se usar
-     * "parar música" ou tocar outra música.
+     * Toca uma música de Natal uma vez, em segundo plano. Se essa música já
+     * estiver a tocar, deixa-a acabar (assim, num ciclo, a música toca até ao
+     * fim e depois recomeça). Outra música pára a que estiver a tocar.
      * @param musica a música a tocar
      */
     //% blockId=nataltech_musica_tocar block="tocar música $musica"
     //% weight=100
     export function tocar(musica: MusicaNatal): void {
+        if (musicaAtual == musica) return;
         parar();
         const minha = geracao;
         const dados = dadosMusica(musica);
@@ -628,17 +633,18 @@ namespace musicaNatal {
         if (notas.length == 0) return;
         pins.setAudioPinEnabled(false);
         music.setBuiltInSpeakerEnabled(true);
+        musicaAtual = musica;
         control.inBackground(() => {
-            while (geracao == minha) {
-                for (let i = 0; i < notas.length; i++) {
-                    if (geracao != minha) return;
-                    music.playTone(notas[i], duracoes[i] - silencio);
-                    if (geracao != minha) return;
-                    basic.pause(silencio);
-                }
-                // Pausa de dois tempos antes de recomeçar.
-                basic.pause(tempo * 2);
+            for (let i = 0; i < notas.length; i++) {
+                if (geracao != minha) return;
+                music.playTone(notas[i], duracoes[i] - silencio);
+                if (geracao != minha) return;
+                basic.pause(silencio);
             }
+            // Dois tempos de silêncio no fim, para que num ciclo a música não
+            // recomece colada ao fim.
+            basic.pause(tempo * 2);
+            if (geracao == minha) musicaAtual = 0;
         });
     }
 
@@ -649,6 +655,7 @@ namespace musicaNatal {
     //% weight=90
     export function parar(): void {
         geracao++;
+        musicaAtual = 0;
         music.stopAllSounds();
     }
 }
